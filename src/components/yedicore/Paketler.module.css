@@ -1,0 +1,80 @@
+/* Paketler (C · kaydırmalı kartlar) · renkler Satis.module.css'teki .sayfa değişkenlerinden gelir. */
+
+/* ── ortak ── */
+.tikVar,
+.tikYok { display: inline-grid; place-items: center; flex: none; width: 20px; height: 20px; border-radius: 50%; font-size: 12px; font-weight: 700; }
+.tikVar { background: var(--murekkep); color: #fff; }
+.cSatir input { accent-color: var(--vurgu, var(--murekkep)) !important; }
+.tikYok { color: #b9b1a7; }
+.satinAl {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 52px;
+  padding: 0 22px;
+  border-radius: 16px;
+  background: var(--vurgu-zemin, var(--kirmizi));
+  color: var(--vurgu-zemin-yazi, #fff);
+  font-size: 14px;
+  font-weight: 600;
+}
+.genis { width: 100%; min-height: 56px; padding: 0 24px; }
+.dahil { display: grid; gap: 10px; margin-top: 18px; padding: 16px 0 !important; border-block: 1px solid var(--cizgi); }
+.dahil li { display: flex; align-items: center; gap: 10px; font-size: 14px; line-height: 1.35; }
+.soluk { color: #a59d93; }
+.aUst { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.aUst h3 { font-size: 22px; line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; }
+.paketAd { font-size: 26px !important; letter-spacing: -0.03em !important; font-weight: 700 !important; }
+.aUst p { margin-top: 4px; font-size: 14px; color: var(--soluk); }
+
+/* ── C · kaydırmalı kartlar ── */
+.c { margin: 24px calc(-1 * var(--kenar)) 0; }
+.serit {
+  display: flex;
+  gap: 12px;
+  padding: 0 var(--kenar) 4px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 var(--kenar);
+  scrollbar-width: none;
+}
+.serit::-webkit-scrollbar { display: none; }
+.cKart { flex: 0 0 84%; scroll-snap-align: start; display: flex; flex-direction: column; padding: 22px 18px 18px; border-radius: 24px; background: #fff; }
+.cListe { display: grid; margin: 14px 0 16px; }
+.cSatir { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; min-height: 52px; border-top: 1px solid var(--cizgi); cursor: pointer; }
+.cSatir:first-child { border-top: 0; }
+.cSatir input { margin: 0; width: 18px; height: 18px; accent-color: var(--murekkep); }
+.cSatir strong { display: block; font-size: 14px; font-weight: 600; }
+.cSatir small { display: block; font-size: 12px; color: var(--soluk); }
+.cSatir b { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.cKart .genis { margin-top: auto; }
+.ipucu { margin-top: 10px !important; padding: 0 var(--kenar) !important; font-size: 13px; color: var(--soluk); }
+
+/* "İki soruda öğren"den gelen öneri */
+.onerilen { box-shadow: 0 0 0 2px var(--vurgu, var(--kirmizi)) !important; }
+.oneriEtiket {
+  align-self: flex-start;
+  margin-bottom: 12px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--vurgu-zemin, var(--kirmizi));
+  color: var(--vurgu-zemin-yazi, #fff);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Tablet: iki kart görünür, kaydırma sürer. Bilgisayar: üç paket yan yana, kaydırma yok. */
+@media (min-width: 720px) {
+  .c { margin-top: 32px; }
+  .cKart { flex-basis: 46%; padding: 26px 22px 22px; }
+}
+@media (min-width: 1024px) {
+  .c { margin-inline: 0; }
+  .serit { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; padding: 0; overflow: visible; }
+  .ipucu { display: none; }
+  .cSatir:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+}
